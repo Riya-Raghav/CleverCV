@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleverCV — Seamless Resume Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="nav-container">
+        <div class="nav-content">
+            <a href="#" class="brand">CleverCV</a>
+            <ul class="nav-links">
+                <li><a href="#analyze">Analyze</a></li>
+                <li><a href="#templates">Templates</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <button class="export-btn" id="exportBtn" aria-label="Export analysis results">
+                Export
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Hero/Analyze Section -->
+        <section id="analyze" class="hero-section">
+            <!-- Left Card: Input Form -->
+            <div class="glass-panel hero-card">
+                <h1 class="hero-title">Build smarter resumes with AI</h1>
+                <p class="hero-subtitle">Get instant ATS compatibility scores, keyword optimization, and bias-free suggestions to land your dream job.</p>
+                
+                <form id="analyzeForm">
+                    <!-- File Upload -->
+                    <div class="form-group">
+                        <label for="fileInput" class="form-label">Upload Resume</label>
+                        <div class="upload-zone" id="uploadZone">
+                            <div class="upload-icon">📄</div>
+                            <div class="upload-text">Drop your resume here</div>
+                            <div class="upload-hint">Supports PDF and DOCX files up to 10MB</div>
+                            <input type="file" id="fileInput" accept=".pdf,.docx" aria-describedby="uploadHint">
+                        </div>
+                    </div>
+
+                    <!-- Target Role -->
+                    <div class="form-group">
+                        <label for="role" class="form-label">Target Role</label>
+                        <input type="text" id="role" class="form-input" placeholder="e.g. Senior Software Engineer" aria-required="true">
+                    </div>
+
+                    <!-- Job Description -->
+                    <div class="form-group">
+                        <label for="jd" class="form-label">Job Description (Optional)</label>
+                        <textarea id="jd" class="form-textarea" placeholder="Paste the job description here for more accurate analysis..."></textarea>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary" id="analyzeBtn" aria-describedby="analyzeHint">
+                            <span>Analyze Resume</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="sampleBtn">
+                            Use Sample Resume
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Panel: Results -->
+            <div class="glass-panel results-panel">
+                <div class="results-header">
+                    <h2 class="results-title">Analysis Results</h2>
+                    <p class="results-subtitle">Upload a resume to get started</p>
+                </div>
+
+                <!-- ATS Score Ring -->
+                <div class="score-ring-container">
+                    <div class="score-ring" id="ring" style="background: conic-gradient(#22c55e 0deg, #22c55e 0deg, #e5e5e5 0deg);">
+                        <span class="score-value" id="scoreValue">--</span>
+                    </div>
+                    <div class="score-label">ATS Match Score</div>
+                </div>
+
+                <!-- Results Tabs -->
+                <div class="tabs-container">
+                    <div class="tabs-nav" role="tablist" aria-label="Analysis results">
+                        <button class="tab-button active" data-tab="overview" role="tab" aria-selected="true" aria-controls="overview-panel">Overview</button>
+                        <button class="tab-button" data-tab="keywords" role="tab" aria-selected="false" aria-controls="keywords-panel">Keywords</button>
+                        <button class="tab-button" data-tab="bias" role="tab" aria-selected="false" aria-controls="bias-panel">Bias & Tone</button>
+                        <button class="tab-button" data-tab="suggestions" role="tab" aria-selected="false" aria-controls="suggestions-panel">Suggestions</button>
+                    </div>
+
+                    <!-- Overview Tab -->
+                    <div id="overview-panel" class="tab-content active" role="tabpanel" aria-labelledby="overview">
+                        <div class="content-section">
+                            <h3 class="section-title">Summary</h3>
+                            <p class="section-text" id="summary">Upload your resume and job description to see a detailed analysis of your ATS compatibility and optimization opportunities.</p>
+                        </div>
+                        <div class="content-section">
+                            <h3 class="section-title">Key Strengths</h3>
+                            <div id="strengths">
+                                <div class="pill positive">Professional formatting</div>
+                                <div class="pill positive">Clear structure</div>
+                            </div>
+                        </div>
+                        <div class="content-section">
+                            <h3 class="section-title">Areas for Improvement</h3>
+                            <div id="gaps">
+                                <div class="pill negative">Missing keywords</div>
+                                <div class="pill warning">Inconsistent formatting</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Keywords Tab -->
+                    <div id="keywords-panel" class="tab-content" role="tabpanel" aria-labelledby="keywords">
+                        <div class="content-section">
+                            <h3 class="section-title">Matched Keywords</h3>
+                            <div id="matched">
+                                <div class="pill positive">JavaScript</div>
+                                <div class="pill positive">React</div>
+                                <div class="pill positive">Node.js</div>
+                            </div>
+                        </div>
+                        <div class="content-section">
+                            <h3 class="section-title">Missing Keywords</h3>
+                            <div id="missing">
+                                <div class="pill negative">TypeScript</div>
+                                <div class="pill negative">AWS</div>
+                                <div class="pill negative">Docker</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bias & Tone Tab -->
+                    <div id="bias-panel" class="tab-content" role="tabpanel" aria-labelledby="bias">
+                        <div class="content-section">
+                            <h3 class="section-title">Bias Analysis</h3>
+                            <div id="biasFlags">
+                                <div class="pill warning">Age indicators detected</div>
+                                <div class="pill positive">Gender-neutral language</div>
+                            </div>
+                        </div>
+                        <div class="content-section">
+                            <h3 class="section-title">Tone Assessment</h3>
+                            <p class="section-text">Your resume maintains a professional and confident tone throughout. Consider adding more action verbs to strengthen impact statements.</p>
+                        </div>
+                    </div>
+
+                    <!-- Suggestions Tab -->
+                    <div id="suggestions-panel" class="tab-content" role="tabpanel" aria-labelledby="suggestions">
+                        <div id="suggestions">
+                            <div class="list-item">
+                                <div class="list-item-icon">1</div>
+                                <div class="list-item-content">
+                                    <div class="list-item-title">Add Technical Keywords</div>
+                                    <div class="list-item-text">Include "TypeScript", "AWS", and "Docker" to match job requirements</div>
+                                </div>
+                            </div>
+                            <div class="list-item">
+                                <div class="list-item-icon">2</div>
+                                <div class="list-item-content">
+                                    <div class="list-item-title">Quantify Achievements</div>
+                                    <div class="list-item-text">Add specific numbers and percentages to your accomplishments</div>
+                                </div>
+                            </div>
+                            <div class="list-item">
+                                <div class="list-item-icon">3</div>
+                                <div class="list-item-content">
+                                    <div class="list-item-title">Optimize Section Headers</div>
+                                    <div class="list-item-text">Use standard headers like "Professional Experience" instead of "Work History"</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Analyses -->
+        <section class="recent-section">
+            <div class="section-header">
+                <h2 class="section-title-main">Recent Analyses</h2>
+                <div class="scroll-controls">
+                    <button class="scroll-btn" id="scrollLeft" aria-label="Scroll left">
+                        ←
+                    </button>
+                    <button class="scroll-btn" id="scrollRight" aria-label="Scroll right">
+                        →
+                    </button>
+                </div>
+            </div>
+            <div class="card-rail" id="cardRail">
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <div class="card-role">Frontend Developer</div>
+                        <div class="card-score">85%</div>
+                    </div>
+                    <div class="card-date">Analyzed 2 days ago</div>
+                    <div class="card-tags">
+                        <div class="pill">React</div>
+                        <div class="pill">JavaScript</div>
+                        <div class="pill">CSS</div>
+                    </div>
+                </div>
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <div class="card-role">Data Scientist</div>
+                        <div class="card-score">78%</div>
+                    </div>
+                    <div class="card-date">Analyzed 1 week ago</div>
+                    <div class="card-tags">
+                        <div class="pill">Python</div>
+                        <div class="pill">Machine Learning</div>
+                        <div class="pill">SQL</div>
+                    </div>
+                </div>
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <div class="card-role">Product Manager</div>
+                        <div class="card-score">92%</div>
+                    </div>
+                    <div class="card-date">Analyzed 2 weeks ago</div>
+                    <div class="card-tags">
+                        <div class="pill">Strategy</div>
+                        <div class="pill">Analytics</div>
+                        <div class="pill">Leadership</div>
+                    </div>
+                </div>
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <div class="card-role">UX Designer</div>
+                        <div class="card-score">88%</div>
+                    </div>
+                    <div class="card-date">Analyzed 3 weeks ago</div>
+                    <div class="card-tags">
+                        <div class="pill">Figma</div>
+                        <div class="pill">User Research</div>
+                        <div class="pill">Prototyping</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Resources -->
+        <section id="about" class="about-section">
+            <div class="glass-panel about-card">
+                <div class="about-icon">🎯</div>
+                <h3 class="about-title">How CleverCV Works</h3>
+                <p class="about-text">Our AI analyzes your resume against ATS systems and job requirements, providing actionable insights to improve your chances of getting interviews.</p>
+                <div class="about-links">
+                    <a href="#" class="about-link">Learn about ATS optimization</a>
+                    <a href="#" class="about-link">View sample resumes</a>
+                    <a href="#" class="about-link">Read success stories</a>
+                </div>
+            </div>
+            <div class="glass-panel about-card">
+                <div class="about-icon">📚</div>
+                <h3 class="about-title">Resources & Templates</h3>
+                <p class="about-text">Access our library of ATS-friendly resume templates, industry-specific guides, and career development resources.</p>
+                <div class="about-links">
+                    <a href="#" class="about-link">Download templates</a>
+                    <a href="#" class="about-link">Career guidance</a>
+                    <a href="#" class="about-link">Interview preparation</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 CleverCV. Built with ❤️ for job seekers everywhere.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
